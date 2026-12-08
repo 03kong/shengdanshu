@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>圣诞快乐 🎄</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #183b32, #061713 75%);
+  color: white;
+  font-family: "Microsoft YaHei", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+h1 {
+  color: #ffe6a0;
+  letter-spacing: 5px;
+  font-size: 30px;
+  margin-bottom: 5px;
+}
+
+p { color: #d7e8d9; }
+
+.tree {
+  position: relative;
+  width: 280px;
+  height: 340px;
+  margin-top: 15px;
+}
+
+.star {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ffdf72;
+  font-size: 48px;
+  animation: glow 1s infinite alternate;
+  z-index: 5;
+}
+
+.layer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: solid transparent;
+  border-right: solid transparent;
+  border-bottom: solid #16864c;
+  filter: drop-shadow(0 5px 3px #041d13);
+}
+
+.l1 { top: 48px; border-left-width: 65px; border-right-width: 65px; border-bottom-width: 105px; }
+.l2 { top: 105px; border-left-width: 95px; border-right-width: 95px; border-bottom-width: 125px; }
+.l3 { top: 175px; border-left-width: 125px; border-right-width: 125px; border-bottom-width: 145px; }
+
+.trunk {
+  position: absolute;
+  width: 43px;
+  height: 55px;
+  background: #87512c;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.light {
+  position: absolute;
+  font-size: 20px;
+  animation: glow 0.8s infinite alternate;
+  z-index: 3;
+}
+
+.red { color: #ff5555; }
+.gold { color: #ffdf66; }
+.blue { color: #76dcff; }
+
+@keyframes glow {
+  from { opacity: .45; transform: scale(.85); }
+  to { opacity: 1; transform: scale(1.2); text-shadow: 0 0 15px currentColor; }
+}
+
+.snow {
+  position: fixed;
+  top: -20px;
+  color: white;
+  pointer-events: none;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+button {
+  margin-top: 25px;
+  border: 0;
+  border-radius: 30px;
+  padding: 13px 30px;
+  color: #183b32;
+  background: #ffe4a0;
+  font-size: 16px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+<h1>Merry Christmas</h1>
+<p>愿所有美好如期而至</p>
+
+<div class="tree">
+  <div class="star">★</div>
+  <div class="layer l1"></div>
+  <div class="layer l2"></div>
+  <div class="layer l3"></div>
+  <div class="trunk"></div>
+
+  <span class="light red" style="top:100px;left:115px">●</span>
+  <span class="light gold" style="top:145px;left:165px">●</span>
+  <span class="light blue" style="top:180px;left:85px">●</span>
+  <span class="light red" style="top:220px;left:190px">●</span>
+  <span class="light gold" style="top:260px;left:65px">●</span>
+  <span class="light blue" style="top:285px;left:145px">●</span>
+  <span class="light red" style="top:165px;left:130px">●</span>
+  <span class="light gold" style="top:235px;left:120px">●</span>
+</div>
+
+<h2 id="wish">🎄 圣诞快乐 🎄</h2>
+<p>愿你平安喜乐，万事胜意</p>
+<button onclick="changeWish()">点击收获祝福 ✨</button>
+
+<script>
+const wishes = [
+  "愿你新的一年，闪闪发光 ✨",
+  "愿所有期待，都能如约而至 ❤️",
+  "愿你平安喜乐，顺遂无忧 🎄",
+  "愿生活有惊喜，日子有温柔 ⭐"
+];
+
+function changeWish() {
+  const i = Math.floor(Math.random() * wishes.length);
+  document.getElementById("wish").textContent = wishes[i];
+}
+
+for (let i = 0; i < 45; i++) {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.textContent = "❄";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.fontSize = (10 + Math.random() * 15) + "px";
+  snow.style.animationDuration = (4 + Math.random() * 7) + "s";
+  snow.style.animationDelay = Math.random() * 8 + "s";
+  document.body.appendChild(snow);
+}
+</script>
+</body>
+</html>
